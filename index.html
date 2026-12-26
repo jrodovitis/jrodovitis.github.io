@@ -22,7 +22,7 @@
 
     /* Quick-jump fallback bar for visitors who prefer clicking */
     .top-bar {
-      max-width: 576px;
+      max-width: 768px;
       width: 100%;
       display: flex;
       justify-content: space-between;
@@ -152,7 +152,7 @@
 
   <div class="frame">
     <!-- 12 cols x 9 rows at 48px per tile = 576 x 432 -->
-    <canvas id="game" width="576" height="432"></canvas>
+    <canvas id="game" width="768" height="528"></canvas>
 
     <div id="interact-badge">[SPACEBAR] INSPECT</div>
 
@@ -202,15 +202,17 @@
     // 1, 2, 3 = Framed Artworks on the wall (solid)
     // 4 = Center Sculpture Pedestal (solid)
     const map = [
-      "WWWWWWWWWWWW",
-      "WW1WW2WW3WWW",
-      "WFFFFFFFFFFW",
-      "WFFFFFFFFFFW",
-      "WFPFF4FFFPFW",
-      "WFFFFFFFFFFW",
-      "WFFFFFFFFFFW",
-      "WFFFFFFFFFFW",
-      "WWWWWDWWWWWW"
+      "WWWWWWWWWWWWWWWW",
+      "WW1WWW2WWW3WWWWW",
+      "WFFFFFFFFFFFFFFW",
+      "WFFFFFFFFFFFFFFW",
+      "WFFFFFFFFFFFFFFW",
+      "WFPFFFF4FFFFFPFW",
+      "WFFFFFFFFFFFFFFW",
+      "WFFFFFFFFFFFFFFW",
+      "WFFFFFFFFFFFFFFW",
+      "WFFFFFFFFFFFFFFW",
+      "WWWWWWWDWWWWWWWW"
     ];
 
     const solidTiles = new Set(["W", "P", "1", "2", "3", "4", "D"]);
@@ -249,7 +251,7 @@
       }
     };
 
-    const player = { x: 5, y: 6, dirX: 0, dirY: -1 };
+    const player = { x: 7, y: 8, dirX: 0, dirY: -1 };
     let activeArtworkKey = null; // tracks if dialogue box is open
 
     function drawTile(type, col, row) {
