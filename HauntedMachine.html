@@ -69,7 +69,58 @@
       margin: 0 0 14px 0;
     }
 
-    /* Main / extra images */
+    /* Carousel */
+    .carousel {
+      margin-bottom: 26px;
+    }
+    .carousel-frame {
+      position: relative;
+      border: 3px solid #111;
+      background: #d9d4c1;
+    }
+    .carousel-slide {
+      display: none;
+      width: 100%;
+    }
+    .carousel-slide.active {
+      display: block;
+    }
+    .carousel-slide img {
+      width: 100%;
+      display: block;
+    }
+    .carousel-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      gap: 10px;
+    }
+    .carousel-btn {
+      font-family: "Silkscreen", monospace;
+      font-size: 11px;
+      background: #111;
+      color: #f4f1de;
+      border: 3px solid #111;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+    .carousel-btn:hover {
+      background: #f4f1de;
+      color: #111;
+    }
+    .carousel-counter {
+      font-size: 10px;
+      color: #111;
+    }
+    .caption {
+      font-size: 9px;
+      color: #555;
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    /* Main / extra images & video */
     .media-block {
       margin-bottom: 26px;
     }
@@ -79,12 +130,6 @@
       display: block;
       border: 3px solid #111;
       background: #d9d4c1;
-    }
-    .caption {
-      font-size: 9px;
-      color: #555;
-      margin-top: 8px;
-      line-height: 1.5;
     }
 
     /* Optional 2-column grid for detail images */
@@ -148,10 +193,32 @@
       <div class="meta">2016 &nbsp;/&nbsp; MEDIUM (CABLES, SCREEN, SCRAPS, VIDEO) &nbsp;/&nbsp; VARIABLE DIMENSIONS</div>
     </div>
 
-    <!-- Main Artwork Image -->
-    <div class="media-block">
-      <img src="hauntedmachine01.PNG" alt="HAUNTED MACHINE" />
-      <div class="caption">Fig. 1 — Main view</div>
+    <!-- 5-Image Carousel -->
+    <div class="carousel">
+      <div class="carousel-frame">
+        <div class="carousel-slide active">
+          <img src="hauntedmachine01.PNG" alt="HAUNTED MACHINE — View 1" />
+        </div>
+        <div class="carousel-slide">
+          <img src="hauntedmachine02.PNG" alt="HAUNTED MACHINE — View 2" />
+        </div>
+        <div class="carousel-slide">
+          <img src="hauntedmachine03.PNG" alt="HAUNTED MACHINE — View 3" />
+        </div>
+        <div class="carousel-slide">
+          <img src="hauntedmachine04.PNG" alt="HAUNTED MACHINE — View 4" />
+        </div>
+        <div class="carousel-slide">
+          <img src="hauntedmachine05.PNG" alt="HAUNTED MACHINE — View 5" />
+        </div>
+      </div>
+
+      <div class="carousel-controls">
+        <button class="carousel-btn" onclick="changeSlide(-1)">◀ PREV</button>
+        <span class="carousel-counter" id="slide-counter">1 / 5</span>
+        <button class="carousel-btn" onclick="changeSlide(1)">NEXT ▶</button>
+      </div>
+      <div class="caption" id="slide-caption">Fig. 1 — Main view</div>
     </div>
 
     <!-- Project Text -->
@@ -184,6 +251,41 @@
       <a href="project-2.html" class="btn">NEXT PROJECT →</a>
     </div>
   </div>
+
+  <script>
+    const slides = document.querySelectorAll(".carousel-slide");
+    const counter = document.getElementById("slide-counter");
+    const captionEl = document.getElementById("slide-caption");
+
+    // Μπορείς να αλλάξεις τις λεζάντες εδώ:
+    const captions = [
+      "Fig. 1 — Main view",
+      "Fig. 2 — View 2",
+      "Fig. 3 — View 3",
+      "Fig. 4 — View 4",
+      "Fig. 5 — View 5"
+    ];
+
+    let currentIndex = 0;
+
+    function showSlide(index) {
+      slides[currentIndex].classList.remove("active");
+      currentIndex = (index + slides.length) % slides.length;
+      slides[currentIndex].classList.add("active");
+      counter.textContent = `${currentIndex + 1} / ${slides.length}`;
+      captionEl.textContent = captions[currentIndex];
+    }
+
+    function changeSlide(step) {
+      showSlide(currentIndex + step);
+    }
+
+    // Πλοήγηση και με τα βελάκια του πληκτρολογίου
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") changeSlide(-1);
+      if (e.key === "ArrowRight") changeSlide(1);
+    });
+  </script>
 
 </body>
 </html>
