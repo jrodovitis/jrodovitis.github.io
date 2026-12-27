@@ -203,11 +203,11 @@
     // 4 = Center Sculpture Pedestal (solid)
     const map = [
       "WWWWWWWWWWWWWWWW",
-      "WW1WWW2WWW3WWWWW",
+      "WW1WW2WW3WW4WW5W",
       "WFFFFFFFFFFFFFFW",
       "WFFFFFFFFFFFFFFW",
       "WFFFFFFFFFFFFFFW",
-      "WFPFFFF4FFFFFPFW",
+      "WFPFFFF6FFFFFPFW",
       "WFFFFFFFFFFFFFFW",
       "WFFFFFFFFFFFFFFW",
       "WFFFFFFFFFFFFFFW",
@@ -215,12 +215,11 @@
       "WWWWWWWDWWWWWWWW"
     ];
 
-    const solidTiles = new Set(["W", "P", "1", "2", "3", "4", "D"]);
+    const solidTiles = new Set(["W", "P", "1", "2", "3", "4","5", "6", "D"]);
 
     // EDIT YOUR ARTWORKS & PROJECT PAGE LINKS HERE:
     const artworks = {
       "1": {
-        title: "HAUNTED MACHINE",
         title: "HAUNTED MACHINE",
         desc: "Short description here.",
         url: "HauntedMachine.html",
@@ -244,6 +243,18 @@
         url: "project-4.html",
         palette: ["#00bbf9", "#00f5d4", "#222222"]
       },
+      "5": {
+        title: "INSTALLATION: INTERACTIVE",
+        desc: "Mixed-media physical installation with microcontroller lighting and sound.",
+        url: "project-5.html",
+        palette: ["#e76f51", "#f4f1de", "#264653"]
+      },
+      "6": {
+        title: "INSTALLATION: INTERACTIVE",
+        desc: "Mixed-media physical installation with microcontroller lighting and sound.",
+        url: "project-6.html",
+        palette: ["#6d6875", "#e5e5e5", "#b5838d"]
+      },
       "D": {
         title: "STUDIO EXIT",
         desc: "Leave the gallery room and go to the About / Bio page.",
@@ -266,7 +277,7 @@
       ctx.lineWidth = 1;
       ctx.strokeRect(x, y, TILE, TILE);
 
-      if (type === "W" || ["1", "2", "3"].includes(type)) {
+      if (type === "W" || ["1", "2", "3","4","5"].includes(type)) {
         // Cream gallery wall + dark baseboard
         ctx.fillStyle = "#f2ede4";
         ctx.fillRect(x, y, TILE, TILE);
@@ -274,7 +285,7 @@
         ctx.fillRect(x, y + TILE - 8, TILE, 8);
       }
 
-      if (["1", "2", "3"].includes(type)) {
+      if (["1", "2", "3","4","5"].includes(type)) {
         const pal = artworks[type].palette;
         // Shadow
         ctx.fillStyle = "rgba(0,0,0,0.2)";
@@ -290,7 +301,7 @@
         ctx.fillRect(x + 12, y + 10, 12, 12);
         ctx.fillStyle = pal[2];
         ctx.fillRect(x + 20, y + 16, 12, 12);
-      } else if (type === "4") {
+      } else if (type === "6") {
         // White museum pedestal + glowing sculpture
         ctx.fillStyle = "#7f8c8d";
         ctx.fillRect(x + 10, y + 20, TILE - 20, TILE - 22);
