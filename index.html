@@ -40,7 +40,7 @@
 
     .frame {
       position: relative;
-      border: 6px solid #ebb91a;
+      border: 6px solid #492f64;
       box-shadow: 0 0 0 6px #a63228, 0 0 0 12px #221433;
       background: #1a6d8c;
       line-height: 0;
@@ -273,12 +273,12 @@
       ctx.strokeRect(x, y, TILE, TILE);
 
       if (type === "W" || ["1", "2", "3", "4", "5"].includes(type)) {
-        // Gallery wall (deep purple with dark purple baseboard & blue top trim)
-        ctx.fillStyle = "#492f64";
+        // Gallery wall (bright yellow with dark purple baseboard & blue top trim)
+        ctx.fillStyle = "#ebb91a";
         ctx.fillRect(x, y, TILE, TILE);
         ctx.fillStyle = "#1b7ec2";
         ctx.fillRect(x, y, TILE, 6);
-        ctx.fillStyle = "#2e1c40";
+        ctx.fillStyle = "#492f64";
         ctx.fillRect(x, y + TILE - 8, TILE, 8);
       }
 
@@ -287,8 +287,8 @@
         // Shadow
         ctx.fillStyle = "rgba(0,0,0,0.28)";
         ctx.fillRect(x + 8, y + 6, TILE - 12, TILE - 14);
-        // Bright yellow frame
-        ctx.fillStyle = "#ebb91a";
+        // Purple frame (stands out against the yellow wall)
+        ctx.fillStyle = "#492f64";
         ctx.fillRect(x + 6, y + 4, TILE - 12, TILE - 14);
         // Canvas background
         ctx.fillStyle = pal[1];
