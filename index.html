@@ -195,10 +195,11 @@
     const TILE = 48;
 
     // ROOM MAP (16 columns x 11 rows)
+    // P = Potted Plant, M = Monstera Deliciosa
     const map = [
       "WWWWWWWWWWWWWWWW",
       "WW1WW2WW3WW4WW5W",
-      "WPFFFFFFFFFFFFPW",
+      "WPFFFFFFFFFFFFMW",
       "WFFFFFFFFFFFFFFW",
       "WFFFFFFFFFFFFFFW",
       "WFFFFFF6FFFFFFFW",
@@ -209,7 +210,7 @@
       "WWWWWWWDWWWWWWWW"
     ];
 
-    const solidTiles = new Set(["W", "P", "1", "2", "3", "4", "5", "6", "D"]);
+    const solidTiles = new Set(["W", "P", "M", "1", "2", "3", "4", "5", "6", "D"]);
 
     // EDIT YOUR ARTWORKS & PROJECT PAGE LINKS HERE:
     const artworks = {
@@ -317,6 +318,34 @@
         ctx.fillRect(x + 10, y + 10, 28, 20);
         ctx.fillStyle = "#2a9d8f";
         ctx.fillRect(x + 14, y + 12, 16, 12);
+      } else if (type === "M") {
+        // Monstera deliciosa: terracotta pot
+        ctx.fillStyle = "#d45a20";
+        ctx.fillRect(x + 14, y + 30, 20, 12);
+        ctx.fillStyle = "#b84a18";
+        ctx.fillRect(x + 12, y + 28, 24, 4);
+
+        // Stems
+        ctx.fillStyle = "#1e5631";
+        ctx.fillRect(x + 22, y + 18, 4, 10);
+        ctx.fillRect(x + 14, y + 20, 8, 3);
+        ctx.fillRect(x + 26, y + 16, 8, 3);
+
+        // Left & right split leaves
+        ctx.fillStyle = "#2e8b46";
+        ctx.fillRect(x + 6, y + 12, 12, 10);
+        ctx.fillRect(x + 28, y + 8, 14, 12);
+
+        // Center top leaf
+        ctx.fillStyle = "#2a9d8f";
+        ctx.fillRect(x + 16, y + 4, 14, 12);
+
+        // Cut-out slits (fenestrations) matching the floor tile behind it
+        ctx.fillStyle = (col + row) % 2 === 0 ? "#1a6d8c" : "#d45a20";
+        ctx.fillRect(x + 6, y + 16, 5, 2);
+        ctx.fillRect(x + 37, y + 12, 5, 2);
+        ctx.fillRect(x + 37, y + 16, 4, 2);
+        ctx.fillRect(x + 26, y + 7, 4, 2);
       } else if (type === "D") {
         // Exit door (crimson red with bright yellow handle)
         ctx.fillStyle = "#a63228";
@@ -334,12 +363,12 @@
       ctx.fillStyle = "rgba(0,0,0,0.25)";
       ctx.fillRect(x + 12, y + 36, 24, 6);
 
-      // Character sprite (Beret/hat, face, artist coat)
+      // Character sprite (Beret/hat, face, yellow artist coat)
       ctx.fillStyle = "#222";
       ctx.fillRect(x + 12, y + 6, 24, 8);
       ctx.fillStyle = "#f1c27d";
       ctx.fillRect(x + 14, y + 14, 20, 12);
-      ctx.fillStyle = "#2b6cb0";
+      ctx.fillStyle = "#ebb91a";
       ctx.fillRect(x + 12, y + 26, 24, 12);
 
       // Eyes change slightly based on facing direction
