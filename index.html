@@ -273,12 +273,12 @@
       ctx.strokeRect(x, y, TILE, TILE);
 
       if (type === "W" || ["1", "2", "3", "4", "5"].includes(type)) {
-        // Gallery wall (deep crimson red with purple baseboard & blue top trim)
-        ctx.fillStyle = "#a63228";
+        // Gallery wall (deep purple with dark purple baseboard & blue top trim)
+        ctx.fillStyle = "#492f64";
         ctx.fillRect(x, y, TILE, TILE);
         ctx.fillStyle = "#1b7ec2";
         ctx.fillRect(x, y, TILE, 6);
-        ctx.fillStyle = "#492f64";
+        ctx.fillStyle = "#2e1c40";
         ctx.fillRect(x, y + TILE - 8, TILE, 8);
       }
 
@@ -287,7 +287,7 @@
         // Shadow
         ctx.fillStyle = "rgba(0,0,0,0.28)";
         ctx.fillRect(x + 8, y + 6, TILE - 12, TILE - 14);
-        // Bright yellow frame (matches the top/side border of ChessBoard.png)
+        // Bright yellow frame
         ctx.fillStyle = "#ebb91a";
         ctx.fillRect(x + 6, y + 4, TILE - 12, TILE - 14);
         // Canvas background
@@ -310,7 +310,7 @@
         ctx.fillStyle = "#f4f1de";
         ctx.fillRect(x + 22, y + 10, 6, 6);
       } else if (type === "P") {
-        // Potted plant (orange pot, layered greens from the top of the board)
+        // Potted plant
         ctx.fillStyle = "#d45a20";
         ctx.fillRect(x + 14, y + 28, 20, 14);
         ctx.fillStyle = "#2e8b46";
@@ -318,8 +318,8 @@
         ctx.fillStyle = "#2a9d8f";
         ctx.fillRect(x + 14, y + 12, 16, 12);
       } else if (type === "D") {
-        // Exit door (deep purple with bright yellow handle)
-        ctx.fillStyle = "#492f64";
+        // Exit door (crimson red with bright yellow handle)
+        ctx.fillStyle = "#a63228";
         ctx.fillRect(x + 4, y + 4, TILE - 8, TILE - 4);
         ctx.fillStyle = "#ebb91a";
         ctx.fillRect(x + 32, y + 22, 4, 4);
