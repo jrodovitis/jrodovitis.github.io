@@ -52,7 +52,7 @@
       height: auto;
     }
 
-    /* Floating prompt when near an artwork */
+    /* Floating prompt when near an artwork or Pepe */
     #interact-badge {
       position: absolute;
       top: 12px;
@@ -190,6 +190,7 @@
     const dialogueBox = document.getElementById("dialogue-box");
     const dialogueTitle = document.getElementById("dialogue-title");
     const dialogueText = document.getElementById("dialogue-text");
+    const dialogueHint = document.getElementById("dialogue-hint");
 
     const TILE = 48;
 
@@ -394,9 +395,15 @@
       return map[fy][fx];
     }
 
+    function isFacingDog() {
+      const fx = player.x + player.dirX;
+      const fy = player.y + player.dirY;
+      return fx === dog.x && fy === dog.y;
+    }
+
     function updateBadge() {
       const facing = getFacingTileKey();
-      if (!activeArtworkKey && artworks[facing]) {
+      if (!activeArtworkKey && (artworks[facing] || isFacingDog())) {
         badge.classList.add("show");
       } else {
         badge.classList.remove("show");
@@ -421,7 +428,7 @@
       const nx = player.x + dx;
       const ny = player.y + dy;
       if (ny >= 0 && ny < map.length && nx >= 0 && nx < map[0].length) {
-        if (!solidTiles.has(map[ny][nx])) {
+        if (!solidTiles.has(map[ny][nx]) && !(nx === dog.x && ny === dog.y)) {
           player.x = nx;
           player.y = ny;
         }
@@ -430,16 +437,34 @@
     }
 
     function pressA() {
+      // If dialogue is already open
       if (activeArtworkKey) {
-        window.location.href = artworks[activeArtworkKey].url;
+        if (activeArtworkKey === "DOG") {
+          closeDialogue();
+        } else {
+          window.location.href = artworks[activeArtworkKey].url;
+        }
         return;
       }
 
+      // Talking to Pepe
+      if (isFacingDog()) {
+        activeArtworkKey = "DOG";
+        dialogueTitle.textContent = "PEPE";
+        dialogueText.textContent = "Woof! Woof! *wags tail*";
+        dialogueHint.textContent = "[SPACEBAR / ESC] CLOSE";
+        dialogueBox.classList.add("show");
+        badge.classList.remove("show");
+        return;
+      }
+
+      // Inspecting an artwork or door
       const facing = getFacingTileKey();
       if (artworks[facing]) {
         activeArtworkKey = facing;
         dialogueTitle.textContent = artworks[facing].title;
         dialogueText.textContent = artworks[facing].desc;
+        dialogueHint.textContent = "[SPACEBAR] OPEN PROJECT  |  [ESC] CLOSE";
         dialogueBox.classList.add("show");
         badge.classList.remove("show");
       }
