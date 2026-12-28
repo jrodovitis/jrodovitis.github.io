@@ -52,7 +52,7 @@
       height: auto;
     }
 
-    /* Floating prompt when near an artwork or Pepe */
+    /* Floating prompt when near the door or Pepe */
     #interact-badge {
       position: absolute;
       top: 12px;
@@ -160,7 +160,7 @@
     <div id="dialogue-box">
       <div id="dialogue-title"></div>
       <div id="dialogue-text"></div>
-      <div id="dialogue-hint">[SPACEBAR] OPEN PROJECT  |  [ESC] CLOSE</div>
+      <div id="dialogue-hint">[SPACEBAR] OPEN  |  [ESC] CLOSE</div>
     </div>
   </div>
 
@@ -196,14 +196,14 @@
     const TILE = 48;
 
     // ROOM 2F MAP (16 columns x 11 rows)
-    // P = Potted Plant, M = Monstera Deliciosa
+    // M = Monstera Deliciosa (both corners), no artworks
     const map = [
       "WWWWWWWWWWWWWWWW",
-      "WW1WW2WW3WW4WW5W",
-      "WPFFFFFFFFFFFFMW",
+      "WWWWWWWWWWWWWWWW",
+      "WMFFFFFFFFFFFFMW",
       "WFFFFFFFFFFFFFFW",
       "WFFFFFFFFFFFFFFW",
-      "WFFFFFF6FFFFFFFW",
+      "WFFFFFFFFFFFFFFW",
       "WFFFFFFFFFFFFFFW",
       "WFFFFFFFFFFFFFFW",
       "WFFFFFFFFFFFFFFW",
@@ -211,46 +211,10 @@
       "WWWWWWWDWWWWWWWW"
     ];
 
-    const solidTiles = new Set(["W", "P", "M", "1", "2", "3", "4", "5", "6", "D"]);
+    const solidTiles = new Set(["W", "M", "D"]);
 
-    // EDIT YOUR ROOM 2F ARTWORKS & PROJECT PAGE LINKS HERE:
+    // Only the door remains interactive in Room 2F
     const artworks = {
-      "1": {
-        title: "PROJECT 07",
-        desc: "Short description here.",
-        url: "project-7.html",
-        palette: ["#e63946", "#f1faee", "#1d3557"]
-      },
-      "2": {
-        title: "PROJECT 08",
-        desc: "Short description here.",
-        url: "project-8.html",
-        palette: ["#2a9d8f", "#e9c46a", "#264653"]
-      },
-      "3": {
-        title: "PROJECT 09",
-        desc: "Short description here.",
-        url: "project-9.html",
-        palette: ["#9b5de5", "#f15bb5", "#fee440"]
-      },
-      "4": {
-        title: "PROJECT 10",
-        desc: "Short description here.",
-        url: "project-10.html",
-        palette: ["#00bbf9", "#00f5d4", "#222222"]
-      },
-      "5": {
-        title: "PROJECT 11",
-        desc: "Short description here.",
-        url: "project-11.html",
-        palette: ["#e76f51", "#f4f1de", "#264653"]
-      },
-      "6": {
-        title: "PROJECT 12",
-        desc: "Short description here.",
-        url: "project-12.html",
-        palette: ["#6d6875", "#e5e5e5", "#b5838d"]
-      },
       "D": {
         title: "ROOM 1F",
         desc: "Return to the first gallery room.",
@@ -274,7 +238,7 @@
       ctx.lineWidth = 1;
       ctx.strokeRect(x, y, TILE, TILE);
 
-      if (type === "W" || ["1", "2", "3", "4", "5"].includes(type)) {
+      if (type === "W") {
         // Gallery wall: Teal Blue with dark teal baseboard & Burnt Orange top trim
         ctx.fillStyle = "#1a6d8c";
         ctx.fillRect(x, y, TILE, TILE);
@@ -282,43 +246,6 @@
         ctx.fillRect(x, y, TILE, 6);
         ctx.fillStyle = "#0f3f52";
         ctx.fillRect(x, y + TILE - 8, TILE, 8);
-      }
-
-      if (["1", "2", "3", "4", "5"].includes(type)) {
-        const pal = artworks[type].palette;
-        // Shadow
-        ctx.fillStyle = "rgba(0,0,0,0.28)";
-        ctx.fillRect(x + 8, y + 6, TILE - 12, TILE - 14);
-        // Burnt Orange frame (pops against the blue wall)
-        ctx.fillStyle = "#d45a20";
-        ctx.fillRect(x + 6, y + 4, TILE - 12, TILE - 14);
-        // Canvas background
-        ctx.fillStyle = pal[1];
-        ctx.fillRect(x + 10, y + 8, TILE - 20, TILE - 22);
-        // Abstract pixel artwork inside frame
-        ctx.fillStyle = pal[0];
-        ctx.fillRect(x + 12, y + 10, 12, 12);
-        ctx.fillStyle = pal[2];
-        ctx.fillRect(x + 20, y + 16, 12, 12);
-      } else if (type === "6") {
-        // Burnt Orange museum pedestal + Teal Blue trim + sculpture
-        ctx.fillStyle = "#d45a20";
-        ctx.fillRect(x + 10, y + 20, TILE - 20, TILE - 22);
-        ctx.fillStyle = "#1a6d8c";
-        ctx.fillRect(x + 8, y + 18, TILE - 16, 8);
-        // Sculpture object on top
-        ctx.fillStyle = "#2a9d8f";
-        ctx.fillRect(x + 18, y + 6, 12, 12);
-        ctx.fillStyle = "#f4f1de";
-        ctx.fillRect(x + 22, y + 10, 6, 6);
-      } else if (type === "P") {
-        // Potted plant
-        ctx.fillStyle = "#a63228";
-        ctx.fillRect(x + 14, y + 28, 20, 14);
-        ctx.fillStyle = "#2e8b46";
-        ctx.fillRect(x + 10, y + 10, 28, 20);
-        ctx.fillStyle = "#2a9d8f";
-        ctx.fillRect(x + 14, y + 12, 16, 12);
       } else if (type === "M") {
         // Monstera deliciosa: crimson pot
         ctx.fillStyle = "#a63228";
@@ -490,13 +417,13 @@
         return;
       }
 
-      // Inspecting an artwork or door
+      // Inspecting the door
       const facing = getFacingTileKey();
       if (artworks[facing]) {
         activeArtworkKey = facing;
         dialogueTitle.textContent = artworks[facing].title;
         dialogueText.textContent = artworks[facing].desc;
-        dialogueHint.textContent = "[SPACEBAR] OPEN PROJECT  |  [ESC] CLOSE";
+        dialogueHint.textContent = "[SPACEBAR] ENTER  |  [ESC] CLOSE";
         dialogueBox.classList.add("show");
         badge.classList.remove("show");
       }
