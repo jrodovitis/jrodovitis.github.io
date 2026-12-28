@@ -10,7 +10,7 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background: #492f64;
+      background: #1a6d8c;
       color: #f8f8f8;
       font-family: "Press Start 2P", monospace;
       display: flex;
@@ -40,9 +40,9 @@
 
     .frame {
       position: relative;
-      border: 6px solid #ebb91a;
-      box-shadow: 0 0 0 6px #a63228, 0 0 0 12px #221433;
-      background: #1a6d8c;
+      border: 6px solid #1a6d8c;
+      box-shadow: 0 0 0 6px #d45a20, 0 0 0 12px #0f3f52;
+      background: #492f64;
       line-height: 0;
     }
     canvas {
@@ -267,20 +267,20 @@
       const x = col * TILE;
       const y = row * TILE;
 
-      // Checkerboard floor inspired by ChessBoard.png (teal & burnt orange)
-      ctx.fillStyle = (col + row) % 2 === 0 ? "#1a6d8c" : "#d45a20";
+      // Opposite checkerboard floor: Yellow & Purple
+      ctx.fillStyle = (col + row) % 2 === 0 ? "#ebb91a" : "#492f64";
       ctx.fillRect(x, y, TILE, TILE);
       ctx.strokeStyle = "rgba(0,0,0,0.18)";
       ctx.lineWidth = 1;
       ctx.strokeRect(x, y, TILE, TILE);
 
       if (type === "W" || ["1", "2", "3", "4", "5"].includes(type)) {
-        // Gallery wall (deep purple with dark purple baseboard & blue top trim)
-        ctx.fillStyle = "#492f64";
+        // Opposite gallery wall: Burnt Orange with deep orange baseboard & Teal Blue top trim
+        ctx.fillStyle = "#d45a20";
         ctx.fillRect(x, y, TILE, TILE);
-        ctx.fillStyle = "#1b7ec2";
+        ctx.fillStyle = "#1a6d8c";
         ctx.fillRect(x, y, TILE, 6);
-        ctx.fillStyle = "#2e1c40";
+        ctx.fillStyle = "#9c3e12";
         ctx.fillRect(x, y + TILE - 8, TILE, 8);
       }
 
@@ -289,8 +289,8 @@
         // Shadow
         ctx.fillStyle = "rgba(0,0,0,0.28)";
         ctx.fillRect(x + 8, y + 6, TILE - 12, TILE - 14);
-        // Bright yellow frame
-        ctx.fillStyle = "#ebb91a";
+        // Teal Blue frame (pops against the orange wall)
+        ctx.fillStyle = "#1a6d8c";
         ctx.fillRect(x + 6, y + 4, TILE - 12, TILE - 14);
         // Canvas background
         ctx.fillStyle = pal[1];
@@ -301,10 +301,10 @@
         ctx.fillStyle = pal[2];
         ctx.fillRect(x + 20, y + 16, 12, 12);
       } else if (type === "6") {
-        // Deep purple museum pedestal + glowing cyan/yellow sculpture
-        ctx.fillStyle = "#492f64";
+        // Teal Blue museum pedestal + orange trim + sculpture
+        ctx.fillStyle = "#1a6d8c";
         ctx.fillRect(x + 10, y + 20, TILE - 20, TILE - 22);
-        ctx.fillStyle = "#ebb91a";
+        ctx.fillStyle = "#d45a20";
         ctx.fillRect(x + 8, y + 18, TILE - 16, 8);
         // Sculpture object on top
         ctx.fillStyle = "#2a9d8f";
@@ -313,17 +313,17 @@
         ctx.fillRect(x + 22, y + 10, 6, 6);
       } else if (type === "P") {
         // Potted plant
-        ctx.fillStyle = "#d45a20";
+        ctx.fillStyle = "#a63228";
         ctx.fillRect(x + 14, y + 28, 20, 14);
         ctx.fillStyle = "#2e8b46";
         ctx.fillRect(x + 10, y + 10, 28, 20);
         ctx.fillStyle = "#2a9d8f";
         ctx.fillRect(x + 14, y + 12, 16, 12);
       } else if (type === "M") {
-        // Monstera deliciosa: terracotta pot
-        ctx.fillStyle = "#d45a20";
+        // Monstera deliciosa: crimson pot
+        ctx.fillStyle = "#a63228";
         ctx.fillRect(x + 14, y + 30, 20, 12);
-        ctx.fillStyle = "#b84a18";
+        ctx.fillStyle = "#7d241c";
         ctx.fillRect(x + 12, y + 28, 24, 4);
 
         // Stems
@@ -341,8 +341,8 @@
         ctx.fillStyle = "#2a9d8f";
         ctx.fillRect(x + 16, y + 4, 14, 12);
 
-        // Cut-out slits (fenestrations) matching the floor tile behind it
-        ctx.fillStyle = (col + row) % 2 === 0 ? "#1a6d8c" : "#d45a20";
+        // Cut-out slits matching the yellow/purple floor tile behind it
+        ctx.fillStyle = (col + row) % 2 === 0 ? "#ebb91a" : "#492f64";
         ctx.fillRect(x + 6, y + 16, 5, 2);
         ctx.fillRect(x + 37, y + 12, 5, 2);
         ctx.fillRect(x + 37, y + 16, 4, 2);
