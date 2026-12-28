@@ -42,7 +42,7 @@
       position: relative;
       border: 6px solid #1a6d8c;
       box-shadow: 0 0 0 6px #d45a20, 0 0 0 12px #0f3f52;
-      background: #492f64;
+      background: #a63228;
       line-height: 0;
     }
     canvas {
@@ -267,15 +267,15 @@
       const x = col * TILE;
       const y = row * TILE;
 
-      // Opposite checkerboard floor: Yellow & Purple
-      ctx.fillStyle = (col + row) % 2 === 0 ? "#ebb91a" : "#492f64";
+      // Checkerboard floor: Red & Yellow
+      ctx.fillStyle = (col + row) % 2 === 0 ? "#a63228" : "#ebb91a";
       ctx.fillRect(x, y, TILE, TILE);
       ctx.strokeStyle = "rgba(0,0,0,0.18)";
       ctx.lineWidth = 1;
       ctx.strokeRect(x, y, TILE, TILE);
 
       if (type === "W" || ["1", "2", "3", "4", "5"].includes(type)) {
-        // Opposite gallery wall: Burnt Orange with deep orange baseboard & Teal Blue top trim
+        // Gallery wall: Burnt Orange with deep orange baseboard & Teal Blue top trim
         ctx.fillStyle = "#d45a20";
         ctx.fillRect(x, y, TILE, TILE);
         ctx.fillStyle = "#1a6d8c";
@@ -341,15 +341,15 @@
         ctx.fillStyle = "#2a9d8f";
         ctx.fillRect(x + 16, y + 4, 14, 12);
 
-        // Cut-out slits matching the yellow/purple floor tile behind it
-        ctx.fillStyle = (col + row) % 2 === 0 ? "#ebb91a" : "#492f64";
+        // Cut-out slits matching the red/yellow floor tile behind it
+        ctx.fillStyle = (col + row) % 2 === 0 ? "#a63228" : "#ebb91a";
         ctx.fillRect(x + 6, y + 16, 5, 2);
         ctx.fillRect(x + 37, y + 12, 5, 2);
         ctx.fillRect(x + 37, y + 16, 4, 2);
         ctx.fillRect(x + 26, y + 7, 4, 2);
       } else if (type === "D") {
-        // Exit door (crimson red with bright yellow handle)
-        ctx.fillStyle = "#a63228";
+        // Exit door (purple with bright yellow handle)
+        ctx.fillStyle = "#492f64";
         ctx.fillRect(x + 4, y + 4, TILE - 8, TILE - 4);
         ctx.fillStyle = "#ebb91a";
         ctx.fillRect(x + 32, y + 22, 4, 4);
